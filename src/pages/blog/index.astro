@@ -1,114 +1,137 @@
 ---
-import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import BaseHead from '../../components/BaseHead.astro';
-import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
-import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--black));
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: rgb(var(--accent));
-			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section>
-				<ul>
-					{
-						posts.map((post) => (
-							<li>
-								<a href={`/blog/${post.id}/`}>
-									{post.data.heroImage && (
-										<Image width={720} height={360} src={post.data.heroImage} alt="" />
-									)}
-									<h4 class="title">{post.data.title}</h4>
-									<p class="date">
-										<FormattedDate date={post.data.pubDate} />
-									</p>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Base title="blog" description="Notes on building software in the open — rebuilds, decisions, and open-source craft." active="blog" path="~/blog">
+	<section class="head">
+		<h1 class="title"># blog</h1>
+		<p class="lede">// notes on building in the open — rebuilds, decisions, and craft.</p>
+	</section>
+
+	<div class="section-head"><h2>{posts.length} posts</h2></div>
+
+	<ul class="posts">
+		{
+			posts.map((post) => (
+				<li class="post">
+					<a href={`/blog/${post.id}/`}>
+						<div class="post-head">
+							<span class="post-title">{post.data.title}</span>
+							<FormattedDate date={post.data.pubDate} />
+						</div>
+						<p class="post-desc">{post.data.description}</p>
+						<span class="read">read →</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+
+	{
+		posts.length === 0 && (
+			<p class="empty">No posts yet. Check back soon — or write one and open a PR.</p>
+		)
+	}
+</Base>
+
+<style>
+	.head {
+		padding: 20px 0 8px;
+	}
+
+	.title {
+		font-size: clamp(22px, 4vw, 30px);
+		font-weight: 300;
+		letter-spacing: -0.02em;
+		margin-bottom: 12px;
+	}
+
+	.lede {
+		font-size: 12px;
+		color: var(--muted);
+		font-weight: 300;
+		letter-spacing: 0.03em;
+	}
+
+	.posts {
+		list-style: none;
+		border: 1px solid var(--border);
+	}
+
+	.post + .post {
+		border-top: 1px solid var(--border);
+	}
+
+	.post a {
+		display: block;
+		padding: 20px 22px;
+		color: var(--text);
+		transition: background 0.15s;
+	}
+
+	.post a:hover {
+		background: var(--bg2);
+	}
+
+	.post-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: 8px;
+	}
+
+	.post-title {
+		font-size: 14px;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+	}
+
+	.post-title::before {
+		content: './';
+		color: var(--muted-dim);
+		font-weight: 300;
+	}
+
+	.post a:hover .post-title {
+		color: var(--accent);
+	}
+
+	.post-head :global(time) {
+		font-size: 10px;
+		color: var(--muted-dim);
+		white-space: nowrap;
+	}
+
+	.post-desc {
+		font-size: 11px;
+		line-height: 1.75;
+		color: var(--muted);
+		font-weight: 300;
+		max-width: 68ch;
+	}
+
+	.read {
+		display: inline-block;
+		margin-top: 10px;
+		font-size: 10px;
+		letter-spacing: 0.06em;
+		color: var(--muted-dim);
+	}
+
+	.post a:hover .read {
+		color: var(--accent);
+	}
+
+	.empty {
+		font-size: 12px;
+		color: var(--muted);
+		padding: 24px 0;
+	}
+</style>

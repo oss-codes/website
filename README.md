@@ -1,63 +1,57 @@
-# Astro Starter Kit: Blog
+# oss.codes
 
-```sh
-bun create astro@latest -- --template blog
-```
+> open source, everything.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+**oss.codes** takes the best products we find — tools we wish existed for free — and rebuilds
+them completely in the open. Every line of code is public. Fork it, self-host it, contribute
+to it. We don't believe in closed infrastructure for solved problems.
 
-Features:
+This repo is the website: a minimal, terminal-flavored community reference and blog, built
+with [Astro](https://astro.build).
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+## What's here
 
-## 🚀 Project Structure
+- **Homepage** — the project registry, live stats, manifesto, and a contribute section.
+- **Blog** (`/blog`) — notes on building in the open, Markdown/MDX content collections, RSS.
+- **About** (`/about`) — principles and how the rebuild process works.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+src/
+├── components/        # Nav, Footer, ProjectCard, FormattedDate
+├── content/blog/      # Markdown/MDX blog posts (the content collection)
+├── data/projects.ts   # the project registry — add a rebuild here, it shows on the homepage
+├── layouts/           # Base (shared shell) + BlogPost
+├── pages/             # index, about, blog/, rss.xml.js
+├── styles/global.css  # the terminal design system + design tokens
+└── consts.ts          # site metadata, nav links, social handles
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### Add a project
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Edit `src/data/projects.ts` and append an entry — name, description, repo, status. It renders
+into the homepage grid automatically.
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+### Write a blog post
 
-Any static assets, like images, can be placed in the `public/` directory.
+Drop a `.md` or `.mdx` file into `src/content/blog/` with `title`, `description`, and `pubDate`
+frontmatter. It appears in `/blog`, the homepage "from the blog" list, and the RSS feed.
 
-## 🧞 Commands
+## Commands
 
-All commands are run from the root of the project, from a terminal:
+Run from the project root:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
+| Command             | Action                                       |
+| :------------------ | :------------------------------------------- |
+| `bun install`       | Install dependencies                         |
+| `bun dev`           | Start the dev server at `localhost:4321`     |
+| `bun build`         | Build the production site to `./dist/`       |
+| `bun preview`       | Preview the production build locally         |
 
-## 👀 Want to learn more?
+> Working with Claude Code? Use the background dev server: `astro dev --background`
+> (manage with `astro dev status` / `astro dev logs` / `astro dev stop`).
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## License
 
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+MIT — everything. Fork away.

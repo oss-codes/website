@@ -1,49 +1,407 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+import { projects, stats } from '../data/projects';
+import { GITHUB_ORG, CONTACT_EMAIL, X_HANDLE } from '../consts';
+
+const latestPosts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Base active="repos" path="~">
+	<!-- HERO -->
+	<section class="hero">
+		<h1 class="logo">oss.<em>codes</em><span class="cursor"></span></h1>
+		<p class="tagline">// building in the open. everything is open source.</p>
+	</section>
+
+	<!-- STATS -->
+	<div class="stats">
+		{
+			stats.map((s) => (
+				<div class="stat">
+					<span class="stat-val">{s.val}</span>
+					<span class="stat-label">{s.label}</span>
+				</div>
+			))
+		}
+	</div>
+
+	<!-- PROJECTS -->
+	<div class="section-head"><h2>repositories</h2></div>
+	<div class="projects">
+		{projects.map((project) => <ProjectCard project={project} />)}
+		<a class="project add fade-in" href={GITHUB_ORG} target="_blank" rel="noopener">
+			<span class="add-plus">+</span>
+			<span class="add-text">suggest a project</span>
+			<span class="add-sub">open an issue on github</span>
+		</a>
+	</div>
+
+	<!-- LATEST FROM THE BLOG -->
+	{
+		latestPosts.length > 0 && (
+			<>
+				<div class="section-head"><h2>from the blog</h2></div>
+				<ul class="post-list">
+					{latestPosts.map((post) => (
+						<li>
+							<a href={`/blog/${post.id}/`}>
+								<span class="post-date">
+									{post.data.pubDate.toISOString().slice(0, 10)}
+								</span>
+								<span class="post-title">{post.data.title}</span>
+								<span class="post-arrow">→</span>
+							</a>
+						</li>
+					))}
+				</ul>
+				<a class="all-link" href="/blog">read all posts →</a>
+			</>
+		)
+	}
+
+	<!-- MANIFESTO -->
+	<div class="section-head" style="margin-top: 48px;"><h2>why</h2></div>
+	<div class="manifesto">
+		<span class="manifesto-label">manifesto</span>
+		<p class="manifesto-text">
+			Good software shouldn't be locked behind a SaaS paywall. <strong>oss.codes</strong> takes
+			the best products we find — tools we wish existed for free — and rebuilds them completely
+			in the open. <strong>Every line of code is public.</strong> Fork it, self-host it, contribute
+			to it. We don't believe in closed infrastructure for solved problems.
+		</p>
+	</div>
+
+	<!-- CONTRIBUTE / COMMUNITY -->
+	<div class="section-head"><h2>contribute</h2></div>
+	<div class="contribute">
+		<div class="term">
+			<div class="term-bar">
+				<span class="dot"></span><span class="dot"></span><span class="dot"></span>
+				<span class="term-title">get started</span>
+			</div>
+			<pre class="term-body"><span class="c">$</span> git clone {GITHUB_ORG.replace('https://', '')}/ledry
+<span class="c">$</span> cd ledry && make dev
+<span class="dim"># pick a `good first issue`, ship a PR, join the org.</span></pre>
+		</div>
+		<div class="contribute-links">
+			<a class="cta" href={GITHUB_ORG} target="_blank" rel="noopener"
+				>★ star on github</a
+			>
+			<a class="cta" href={`${GITHUB_ORG}`} target="_blank" rel="noopener"
+				>good first issues</a
+			>
+			<a class="cta" href={X_HANDLE} target="_blank" rel="noopener">follow on x</a>
+			<a class="cta" href={`mailto:${CONTACT_EMAIL}`}>say hello</a>
+		</div>
+	</div>
+</Base>
+
+<style>
+	.hero {
+		padding: 40px 0 40px;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.logo {
+		font-family: var(--mono);
+		font-size: clamp(28px, 5vw, 42px);
+		font-weight: 300;
+		letter-spacing: -0.03em;
+		color: var(--text);
+		line-height: 1;
+		margin-bottom: 16px;
+	}
+
+	.logo em {
+		font-style: normal;
+		color: var(--accent);
+	}
+
+	.tagline {
+		font-size: 12px;
+		color: var(--muted);
+		letter-spacing: 0.05em;
+		font-weight: 300;
+	}
+
+	/* stats */
+	.stats {
+		display: flex;
+		gap: 32px;
+		padding: 20px 0;
+		border-bottom: 1px solid var(--border);
+		flex-wrap: wrap;
+	}
+
+	.stat {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.stat-val {
+		font-size: 18px;
+		font-weight: 500;
+		color: var(--accent);
+		letter-spacing: -0.02em;
+	}
+
+	.stat-label {
+		font-size: 10px;
+		color: var(--muted-dim);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	/* projects grid */
+	.projects {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+		gap: 1px;
+		background: var(--border);
+		border: 1px solid var(--border);
+	}
+
+	.project.add {
+		background: var(--bg);
+		padding: 20px 22px;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		justify-content: center;
+		align-items: flex-start;
+		transition: background 0.15s;
+	}
+
+	.project.add:hover {
+		background: var(--bg2);
+	}
+
+	.add-plus {
+		color: var(--accent);
+		font-size: 18px;
+		line-height: 1;
+	}
+
+	.add-text {
+		font-size: 12px;
+		color: var(--text);
+		font-weight: 500;
+	}
+
+	.add-sub {
+		font-size: 10px;
+		color: var(--muted-dim);
+	}
+
+	/* blog list */
+	.post-list {
+		list-style: none;
+		border: 1px solid var(--border);
+	}
+
+	.post-list li + li {
+		border-top: 1px solid var(--border);
+	}
+
+	.post-list a {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		padding: 12px 18px;
+		color: var(--text);
+		transition: background 0.15s;
+	}
+
+	.post-list a:hover {
+		background: var(--bg2);
+	}
+
+	.post-date {
+		font-size: 10px;
+		color: var(--muted-dim);
+		white-space: nowrap;
+	}
+
+	.post-title {
+		font-size: 12px;
+		flex: 1;
+	}
+
+	.post-list a:hover .post-title {
+		color: var(--accent);
+	}
+
+	.post-arrow {
+		color: var(--muted-dim);
+		font-size: 12px;
+	}
+
+	.all-link {
+		display: inline-block;
+		margin-top: 14px;
+		font-size: 11px;
+		color: var(--muted);
+	}
+
+	.all-link:hover {
+		color: var(--accent);
+	}
+
+	/* manifesto */
+	.manifesto {
+		padding: 8px 0 24px;
+		display: grid;
+		grid-template-columns: 140px 1fr;
+		gap: 24px;
+		align-items: start;
+	}
+
+	.manifesto-label {
+		font-size: 10px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--muted-dim);
+		padding-top: 2px;
+	}
+
+	.manifesto-text {
+		font-size: 12px;
+		line-height: 1.9;
+		color: var(--muted);
+		font-weight: 300;
+	}
+
+	.manifesto-text strong {
+		color: var(--text);
+		font-weight: 400;
+	}
+
+	/* contribute */
+	.contribute {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+	}
+
+	.term {
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		overflow: hidden;
+		background: var(--bg2);
+	}
+
+	.term-bar {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		padding: 9px 12px;
+		border-bottom: 1px solid var(--border);
+		background: var(--bg3);
+	}
+
+	.dot {
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: var(--muted2);
+	}
+
+	.dot:nth-child(1) {
+		background: #4a2020;
+	}
+	.dot:nth-child(2) {
+		background: #4a3f20;
+	}
+	.dot:nth-child(3) {
+		background: var(--accent-dim);
+	}
+
+	.term-title {
+		margin-left: 8px;
+		font-size: 10px;
+		color: var(--muted-dim);
+		letter-spacing: 0.08em;
+	}
+
+	.term-body {
+		padding: 16px 18px;
+		font-size: 12px;
+		line-height: 1.9;
+		color: var(--text);
+		overflow-x: auto;
+		white-space: pre;
+	}
+
+	.term-body .c {
+		color: var(--accent);
+		user-select: none;
+	}
+
+	.term-body .dim {
+		color: var(--muted-dim);
+	}
+
+	.contribute-links {
+		display: flex;
+		gap: 10px;
+		flex-wrap: wrap;
+	}
+
+	.cta {
+		font-size: 11px;
+		letter-spacing: 0.04em;
+		padding: 8px 14px;
+		border: 1px solid var(--border2);
+		color: var(--muted);
+		transition:
+			color 0.15s,
+			border-color 0.15s,
+			background 0.15s;
+	}
+
+	.cta:hover {
+		color: var(--accent);
+		border-color: var(--accent-dim);
+		background: var(--bg2);
+	}
+
+	.project:nth-child(1) {
+		animation-delay: 0.05s;
+	}
+	.project:nth-child(2) {
+		animation-delay: 0.1s;
+	}
+	.project:nth-child(3) {
+		animation-delay: 0.15s;
+	}
+	.project:nth-child(4) {
+		animation-delay: 0.2s;
+	}
+	.project:nth-child(5) {
+		animation-delay: 0.25s;
+	}
+	.project:nth-child(6) {
+		animation-delay: 0.3s;
+	}
+	.project:nth-child(7) {
+		animation-delay: 0.35s;
+	}
+
+	@media (max-width: 560px) {
+		.projects {
+			grid-template-columns: 1fr;
+		}
+		.manifesto {
+			grid-template-columns: 1fr;
+			gap: 8px;
+		}
+		.stats {
+			gap: 20px;
+		}
+	}
+</style>

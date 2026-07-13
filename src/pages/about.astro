@@ -1,63 +1,144 @@
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
-import Layout from '../layouts/BlogPost.astro';
+import Base from '../layouts/Base.astro';
+import { GITHUB_ORG, CONTACT_EMAIL, X_HANDLE } from '../consts';
+
+const principles = [
+	{
+		k: 'transparent',
+		v: 'Every commit, issue, and decision happens in public. No private roadmap, no closed betas.',
+	},
+	{
+		k: 'forkable',
+		v: 'MIT-licensed by default. Clone it, self-host it, rip it apart. It is yours.',
+	},
+	{
+		k: 'no paywalls',
+		v: 'We rebuild solved problems so nobody has to pay rent on them. Hosting is optional, code is free.',
+	},
+	{
+		k: 'community-first',
+		v: 'Good first issues, fast reviews, real credit. Contributors become maintainers.',
+	},
+];
 ---
 
-<Layout
-	title="About Me"
-	description="Lorem ipsum dolor sit amet"
-	pubDate={new Date('August 08 2021')}
-	heroImage={AboutHeroImage}
->
-	<p>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-		labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo
-		viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam
-		adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus
-		et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-		vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque
-		sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
-	</p>
+<Base title="about" active="about" path="~/about">
+	<section class="head">
+		<h1 class="title"># about oss.codes</h1>
+		<p class="lede">
+			oss.codes is a workshop for rebuilding great software in the open. We find products worth
+			existing for free — the tools we wish were public — and we ship transparent, self-hostable
+			versions anyone can run.
+		</p>
+	</section>
 
-	<p>
-		Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non
-		tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non
-		blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna
-		porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis
-		massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-		Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis
-		bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra
-		massa massa ultricies mi.
-	</p>
+	<div class="section-head"><h2>principles</h2></div>
+	<dl class="principles">
+		{
+			principles.map((p) => (
+				<div class="principle">
+					<dt>{p.k}</dt>
+					<dd>{p.v}</dd>
+				</div>
+			))
+		}
+	</dl>
 
-	<p>
-		Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl
-		suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet
-		nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae
-		turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem
-		dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat
-		semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-		vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum
-		facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam
-		vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla
-		urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
-	</p>
+	<div class="section-head"><h2>how it works</h2></div>
+	<ol class="steps">
+		<li><span class="n">01</span> We spot a closed product solving a common problem.</li>
+		<li><span class="n">02</span> We rebuild it in the open, from scratch, MIT-licensed.</li>
+		<li><span class="n">03</span> We ship a live demo and full self-host docs.</li>
+		<li><span class="n">04</span> The community forks, improves, and maintains it together.</li>
+	</ol>
 
-	<p>
-		Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper
-		viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc
-		scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur
-		gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus
-		pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-		blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id
-		cursus metus aliquam eleifend mi.
+	<div class="section-head"><h2>get in touch</h2></div>
+	<p class="contact">
+		Find us on <a href={GITHUB_ORG} target="_blank" rel="noopener">github</a>, follow along on
+		<a href={X_HANDLE} target="_blank" rel="noopener">x</a>, or email
+		<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Pull requests welcome.
 	</p>
+</Base>
 
-	<p>
-		Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta
-		nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam
-		tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci
-		ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar
-		proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
-	</p>
-</Layout>
+<style>
+	.head {
+		padding: 20px 0 8px;
+	}
+
+	.title {
+		font-size: clamp(22px, 4vw, 30px);
+		font-weight: 300;
+		letter-spacing: -0.02em;
+		margin-bottom: 16px;
+	}
+
+	.lede {
+		font-size: 13px;
+		line-height: 1.85;
+		color: var(--muted);
+		font-weight: 300;
+		max-width: 62ch;
+	}
+
+	.principles {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 1px;
+		background: var(--border);
+		border: 1px solid var(--border);
+	}
+
+	.principle {
+		background: var(--bg);
+		padding: 18px 20px;
+	}
+
+	.principle dt {
+		font-size: 12px;
+		color: var(--accent);
+		margin-bottom: 6px;
+	}
+
+	.principle dt::before {
+		content: '> ';
+		color: var(--muted-dim);
+	}
+
+	.principle dd {
+		font-size: 11px;
+		line-height: 1.8;
+		color: var(--muted);
+		font-weight: 300;
+	}
+
+	.steps {
+		list-style: none;
+		border: 1px solid var(--border);
+	}
+
+	.steps li {
+		padding: 13px 18px;
+		font-size: 12px;
+		color: var(--text);
+		display: flex;
+		gap: 14px;
+		align-items: baseline;
+	}
+
+	.steps li + li {
+		border-top: 1px solid var(--border);
+	}
+
+	.steps .n {
+		color: var(--accent);
+		font-size: 11px;
+	}
+
+	.contact {
+		font-size: 12px;
+		line-height: 1.9;
+		color: var(--muted);
+		font-weight: 300;
+		padding-bottom: 8px;
+	}
+</style>

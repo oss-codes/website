@@ -1,0 +1,118 @@
+---
+import { NAV_LINKS, GITHUB_ORG } from '../consts';
+
+interface Props {
+	active?: string;
+	path?: string;
+}
+
+const { active = 'repos', path = '~' } = Astro.props;
+---
+
+<header class="nav">
+	<div class="prompt-line">
+		<span class="tilde">{path}</span> oss.codes <span class="branch">main</span> ❯
+	</div>
+	<div class="nav-row">
+		<a href="/" class="brand" aria-label="oss.codes home">oss.<em>codes</em></a>
+		<nav class="nav-links" aria-label="Primary">
+			{
+				NAV_LINKS.map((link) => (
+					<a
+						href={link.href}
+						class:list={['nav-link', { current: active === link.label }]}
+					>
+						{link.label}
+					</a>
+				))
+			}
+			<a href={GITHUB_ORG} class="nav-link ext" target="_blank" rel="noopener">
+				github ↗
+			</a>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.nav {
+		padding: 28px 0 20px;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.prompt-line {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--muted-dim);
+		font-size: 11px;
+		letter-spacing: 0.08em;
+		margin-bottom: 18px;
+	}
+
+	.prompt-line .tilde,
+	.prompt-line .branch {
+		color: var(--accent);
+	}
+
+	.nav-row {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+
+	.brand {
+		font-family: var(--mono);
+		font-size: 18px;
+		font-weight: 400;
+		letter-spacing: -0.02em;
+		color: var(--text);
+	}
+
+	.brand:hover {
+		color: var(--text);
+	}
+
+	.brand em {
+		font-style: normal;
+		color: var(--accent);
+	}
+
+	.nav-links {
+		display: flex;
+		gap: 18px;
+		align-items: center;
+		flex-wrap: wrap;
+	}
+
+	.nav-link {
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		color: var(--muted);
+		transition: color 0.15s;
+	}
+
+	.nav-link:hover {
+		color: var(--accent);
+	}
+
+	.nav-link.current {
+		color: var(--text);
+	}
+
+	.nav-link.current::before {
+		content: './';
+		color: var(--muted-dim);
+	}
+
+	.nav-link.ext {
+		color: var(--muted-dim);
+	}
+
+	@media (max-width: 480px) {
+		.nav-links {
+			gap: 14px;
+		}
+	}
+</style>
