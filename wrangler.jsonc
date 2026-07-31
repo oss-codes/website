@@ -2,7 +2,6 @@
 	// Cloudflare Pages config — static deploy of the Astro build output.
 	// Deploy with: `npm run deploy` (or `wrangler pages deploy dist`).
 	"name": "oss-codes",
-	"account_id": "36f26058cf6eaac3dd8070e7566a2cf7",
 	"pages_build_output_dir": "./dist",
 	"compatibility_date": "2026-07-14"
 }
