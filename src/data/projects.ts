@@ -1,4 +1,4 @@
-// Registry of open-source rebuilds. Add a new entry here and it shows up on the homepage.
+// Registry of public oss-codes source repositories. Add a new entry here and it shows up on the homepage.
 
 export type ProjectStatus = 'live' | 'wip' | 'planned';
 
@@ -7,8 +7,8 @@ export interface Project {
 	name: string;
 	/** one-line description */
 	desc: string;
-	/** the original product this is an open rebuild of */
-	cloneOf: string;
+	/** short project category rendered in the card metadata */
+	focus: string;
 	/** github repo slug under the oss-codes org */
 	repo: string;
 	/** live url, if any */
@@ -20,67 +20,47 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
+		name: 'flashvad',
+		desc: 'Alpha causal streaming voice activity detection for low-latency browser, telephone, and AI calls.',
+		focus: 'voice activity detection',
+		repo: 'flashvad',
+		live: 'https://flash.oss.codes',
+		status: 'live',
+		stack: 'py / c',
+	},
+	{
+		name: 'voice-cost',
+		desc: 'Open Voice AI pricing, SIP planning, latency benchmarks, country guidance, and local call diagnostics.',
+		focus: 'voice AI infrastructure',
+		repo: 'voice-cost',
+		live: 'https://voice.oss.codes',
+		status: 'live',
+		stack: 'astro',
+	},
+	{
 		name: 'ledry',
 		desc: 'Local-first AI lead research through your browser, CLI, OpenTUI, and agent skills.',
-		cloneOf: 'ledry',
+		focus: 'lead research',
 		repo: 'ledry',
-		live: 'https://github.com/oss-codes/ledry',
 		status: 'live',
 		stack: 'ts',
 	},
 	{
-		name: 'agentcase',
-		desc: 'AI agent case management — build, deploy and track intelligent agents end-to-end.',
-		cloneOf: 'agentcase.dev',
-		repo: 'agentcase',
-		live: 'https://agentcase.dev',
-		status: 'wip',
-		stack: 'ts',
+		name: 'website',
+		desc: 'The oss.codes community site, public project directory, and open-source engineering blog.',
+		focus: 'community website',
+		repo: 'website',
+		live: 'https://oss.codes',
+		status: 'live',
+		stack: 'astro',
 	},
 	{
-		name: 'agentads',
-		desc: 'AI-native advertising platform. Self-serve, agent-driven ad placement without the black box.',
-		cloneOf: 'agentads.xyz',
-		repo: 'agentads',
-		live: 'https://agentads.xyz',
-		status: 'wip',
-		stack: 'ts',
-	},
-	{
-		name: 'krexa',
-		desc: 'Fully transparent, community-auditable alternative to the original krexa.',
-		cloneOf: 'krexa.xyz',
-		repo: 'krexa',
-		live: 'https://www.krexa.xyz',
-		status: 'wip',
-		stack: 'ts',
-	},
-	{
-		name: 'stablegiftcards',
-		desc: 'Crypto-native gift card infrastructure. Self-host your own platform, no vendor lock-in.',
-		cloneOf: 'stablegiftcards.dev',
-		repo: 'stablegiftcards',
-		live: 'https://stablegiftcards.dev',
-		status: 'wip',
-		stack: 'ts',
-	},
-	{
-		name: 'save.design',
-		desc: 'Open design analyzer — paste any URL and get an instant, transparent design audit. No paywall.',
-		cloneOf: 'save.design/analyze',
-		repo: 'save-design',
-		live: 'https://save.design/analyze',
-		status: 'wip',
-		stack: 'ts',
-	},
-	{
-		name: 'postalform',
-		desc: 'Dead-simple form backend. No database setup. Deploy anywhere, own your submissions.',
-		cloneOf: 'postalform.com',
-		repo: 'postalform',
-		live: 'https://postalform.com',
-		status: 'wip',
-		stack: 'go',
+		name: 'grepdev',
+		desc: 'Agent skill and standalone tool for evidence-based GitHub developer screening.',
+		focus: 'developer screening',
+		repo: 'grepdev',
+		status: 'live',
+		stack: 'py',
 	},
 ];
 

@@ -21,7 +21,7 @@ with [Astro](https://astro.build).
 src/
 ├── components/        # Nav, Footer, ProjectCard, FormattedDate
 ├── content/blog/      # Markdown/MDX blog posts (the content collection)
-├── data/projects.ts   # the project registry — add a rebuild here, it shows on the homepage
+├── data/projects.ts   # public repository registry shown on the homepage
 ├── layouts/           # Base (shared shell) + BlogPost
 ├── pages/             # index, about, blog/, rss.xml.js
 ├── styles/global.css  # the terminal design system + design tokens
@@ -30,8 +30,8 @@ src/
 
 ### Add a project
 
-Edit `src/data/projects.ts` and append an entry — name, description, repo, status. It renders
-into the homepage grid automatically.
+Edit `src/data/projects.ts` and append an entry with its name, description, focus, repository,
+status, and optional live URL. It renders into the homepage grid automatically.
 
 ### Write a blog post
 

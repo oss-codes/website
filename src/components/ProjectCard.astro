@@ -27,7 +27,7 @@ const badgeClass = project.status === 'live' ? 'live' : isWip ? 'wip' : '';
 				█████████ ████ ██████ ███ ███████████ ██ ████ ████████ ████ ██████.
 			</p>
 			<div class="project-meta">
-				<span class="clone redact">clone of ██████████</span>
+				<span class="focus redact">focus ██████████</span>
 			</div>
 			<div class="project-links locked">
 				<span class="lock">
@@ -51,8 +51,8 @@ const badgeClass = project.status === 'live' ? 'live' : isWip ? 'wip' : '';
 			</div>
 			<p class="project-desc">{project.desc}</p>
 			<div class="project-meta">
-				<span class="clone">
-					clone of <span>{project.cloneOf}</span>
+				<span class="focus">
+					focus <span>{project.focus}</span>
 				</span>
 				{project.stack && <span class="stack">{project.stack}</span>}
 			</div>
@@ -137,7 +137,7 @@ const badgeClass = project.status === 'live' ? 'live' : isWip ? 'wip' : '';
 		color: var(--muted2);
 	}
 
-	.clone span {
+	.focus span {
 		color: var(--muted-dim);
 	}
 
